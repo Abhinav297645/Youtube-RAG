@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>YouTube RAG</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  </head>
+  <body>
+    <main class="shell">
+      <section class="panel intro">
+        <p class="eyebrow">Transcript retrieval augmented generation</p>
+        <h1>Chat with a YouTube video</h1>
+        <p class="lede">Paste a video link, build a local transcript index, and ask focused questions grounded in the captions.</p>
+
+        <form class="url-form" action="{{ url_for('process_video') }}" method="post">
+          <label for="youtube_url">YouTube URL</label>
+          <div class="input-row">
+            <input
+              id="youtube_url"
+              name="youtube_url"
+              type="url"
+              placeholder="https://www.youtube.com/watch?v=..."
+              value="{{ youtube_url or '' }}"
+              required
+            >
+            <button type="submit">Process</button>
+          </div>
+          <p class="status" data-processing-text="Fetching transcript and building embeddings..."></p>
+        </form>
+
+        {% if error %}
+          <div class="alert">{{ error }}</div>
+        {% endif %}
+      </section>
+    </main>
+
+    <script>
+      const form = document.querySelector(".url-form");
+      const status = document.querySelector(".status");
+
+      form.addEventListener("submit", () => {
+        status.textContent = status.dataset.processingText;
+        form.querySelector("button").disabled = true;
+      });
+    </script>
+  </body>
+</html>
